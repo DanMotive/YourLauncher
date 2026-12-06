@@ -22,7 +22,7 @@ jobs:
       - name: Check Python syntax
         run: python -m compileall -q main.py
       - name: Build executable
-        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name YourLauncher --collect-all kivy main.py
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name YourLauncher main.py
       - uses: actions/upload-artifact@v4
         with:
           name: YourLauncher-Windows
@@ -45,4 +45,5 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: gh release create "$RELEASE_TAG" dist/YourLauncher.exe --title "YourLauncher $RELEASE_TAG" --generate-notes
+
 
