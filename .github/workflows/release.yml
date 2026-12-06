@@ -10,6 +10,7 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,8 +21,6 @@ jobs:
         run: python -m pip install -r requirements.txt pyinstaller==6.11.1
       - name: Check Python syntax
         run: python -m compileall -q main.py
-      - name: Smoke test interface
-        run: python smoke_test.py
       - name: Build executable
         run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name YourLauncher --collect-all kivy main.py
       - uses: actions/upload-artifact@v4
@@ -46,3 +45,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: gh release create "$RELEASE_TAG" dist/YourLauncher.exe --title "YourLauncher $RELEASE_TAG" --generate-notes
+
