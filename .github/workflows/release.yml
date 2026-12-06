@@ -11,6 +11,9 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 15
+    env:
+      KIVY_GL_BACKEND: angle_sdl2
+      KIVY_NO_ARGS: '1'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,5 +48,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: gh release create "$RELEASE_TAG" dist/YourLauncher.exe --title "YourLauncher $RELEASE_TAG" --generate-notes
+
 
 
