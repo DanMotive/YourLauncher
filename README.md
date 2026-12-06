@@ -1,31 +1,33 @@
-<br/>
-<p align="center">
-  <a href="https://github.com/DanMotive/YourLauncher">
-    <img src="https://cdn.discordapp.com/attachments/1276855254083702896/1356909388555747348/256_1.jpg?ex=67ee47d8&is=67ecf658&hm=e74d74c3a3fa8350d7185193e2762aa9f2ab72ae4a5040dd22439a8891440a16&" alt="Logo" width="80" height="80">
-  </a>
+﻿# YourLauncher
 
-  <h3 align="center">YourLauncher</h3>
+Лаунчер приложений на Python + Kivy для Windows.
 
-  <p align="center">
-    This is in development
-    <br/>
-    <br/>
-    <a href="https://github.com/DanMotive/YourLauncher/issues">Report Bug</a>
-    .
-    <a href="https://github.com/DanMotive/YourLauncher/issues">Request Feature</a>
-  </p>
-</p>
+- Добавление, редактирование и удаление записей (файлы программ не удаляются).
+- Поиск по названию и пути, избранное, выбор исполняемого файла.
+- Аргументы запуска: каждый аргумент с новой строки, без дополнительных кавычек.
+- Библиотека сохраняется в `%LOCALAPPDATA%\YourLauncher\library.json`.
+- Команды запускаются без shell. Добавляйте только доверенные исполняемые файлы.
 
-![Downloads](https://img.shields.io/github/downloads/DanMotive/YourLauncher/total) ![Contributors](https://img.shields.io/github/contributors/DanMotive/YourLauncher?color=dark-green) ![Forks](https://img.shields.io/github/forks/DanMotive/YourLauncher?style=social) ![Stargazers](https://img.shields.io/github/stars/DanMotive/YourLauncher?style=social) ![Issues](https://img.shields.io/github/issues/DanMotive/YourLauncher) ![License](https://img.shields.io/github/license/DanMotive/YourLauncher) 
+## Запуск из исходников
 
-## About The Project
+Python 3.12:
 
-nil
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python main.py
+```
 
-## Built With
+## Сборка и релиз
 
-python + kivy
+Actions собирает Windows EXE при push в main, pull request и ручном запуске.
+Готовый файл доступен в артефакте `YourLauncher-Windows`.
+Push тега `v*` дополнительно публикует EXE в GitHub Releases:
 
-## Usage
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
 
-soon
+Перед сборкой workflow проверяет синтаксис и открывает реальный интерфейс
+со временной пустой библиотекой. Он не запускает добавленные программы.
